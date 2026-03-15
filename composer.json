@@ -1,17 +1,24 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laraveldaily/starter-kit",
+    "name": "stasgornyak/gignal",
     "type": "project",
-    "description": "LaravelDaily Starter Kit for the Laravel framework.",
+    "description": "Demo simple real-time messaging system built on Laravel 12 with Blade + Alpine.js frontend.",
     "keywords": [
         "laravel",
-        "framework"
+        "realtime-messaging",
+        "laravel-reverb",
+        "laravel-echo",
+        "websockets",
+        "blade-components",
+        "alpinejs",
+        "tailwindcss"
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "blade-ui-kit/blade-icons": "^1.8",
         "laravel/framework": "^12.0",
+        "laravel/reverb": "^1.8",
         "laravel/tinker": "^2.10.1",
         "owenvoke/blade-fontawesome": "^2.9"
     },

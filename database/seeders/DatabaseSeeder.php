@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Message;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -13,11 +14,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
+        $testUser = User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        $users = User::factory(4)->create();
+
+        foreach ($users as $user) {
+            Message::factory(3)->create([
+                'sender_id' => $testUser->id,
+                'receiver_id' => $user->id,
+            ]);
+
+            Message::factory(3)->create([
+                'sender_id' => $user->id,
+                'receiver_id' => $testUser->id,
+            ]);
+        }
     }
 }
